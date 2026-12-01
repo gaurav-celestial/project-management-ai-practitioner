@@ -9,6 +9,8 @@ interface TaskItemProps {
 }
 
 function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
+  const priorityLabel = task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+
   return (
     <div className={`task-item ${task.completed ? 'completed' : ''}`}>
       <div className="task-content">
@@ -21,7 +23,10 @@ function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
         />
         <div className="task-text">
           <p className="task-name">{task.name}</p>
-          <span className="task-time">{formatDate(task.createdAt)}</span>
+          <div className="task-meta">
+            <span className={`priority-badge priority-${task.priority}`}>{priorityLabel}</span>
+            <span className="task-time">{formatDate(task.createdAt)}</span>
+          </div>
         </div>
       </div>
       <button

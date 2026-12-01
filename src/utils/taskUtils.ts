@@ -1,8 +1,11 @@
+export type TaskPriority = 'low' | 'medium' | 'high';
+
 export interface Task {
   id: string;
   name: string;
   completed: boolean;
   createdAt: string; // ISO 8601
+  priority: TaskPriority;
 }
 
 export const MAX_TASK_LENGTH = 500;
@@ -38,8 +41,12 @@ export const parseStoredTasks = (raw: string | null): Task[] => {
         typeof t.id === 'string' &&
         typeof t.name === 'string' &&
         typeof t.completed === 'boolean' &&
-        typeof t.createdAt === 'string',
-    );
+        typeof t.createdAt === 'string' &&
+        (t.priority === undefined || ['low', 'medium', 'high'].includes(t.priority)),
+    ).map(t => ({
+      ...t,
+      priority: (t.priority || 'medium') as TaskPriority,
+    }));
   } catch {
     return [];
   }
