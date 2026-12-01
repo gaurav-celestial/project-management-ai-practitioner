@@ -103,3 +103,18 @@
     font-size: 1rem;
   }
 }
+
+.priority-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.priority-low { background: #e6f4ea; color: #1e7d3a; }
+.priority-medium { background: #fff4d6; color: #8a6100; }
+.priority-high { background: #fde2e2; color: #b42318; }

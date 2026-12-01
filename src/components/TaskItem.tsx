@@ -22,6 +22,7 @@ function TaskItem({ task, onDelete, onToggle }: TaskItemProps) {
         <div className="task-text">
           <p className="task-name">{task.name}</p>
           <span className="task-time">{formatDate(task.createdAt)}</span>
+          <span className={`priority-badge priority-${task.priority}`}>{task.priority}</span>
         </div>
       </div>
       <button

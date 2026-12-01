@@ -1,7 +1,16 @@
+export const PRIORITIES = ['low', 'medium', 'high'] as const;
+export type Priority = (typeof PRIORITIES)[number];
+export type PriorityFilter = Priority | 'all';
+export const DEFAULT_PRIORITY: Priority = 'medium';
+
+export const isPriority = (value: unknown): value is Priority =>
+  typeof value === 'string' && (PRIORITIES as readonly string[]).includes(value);
+
 export interface Task {
   id: string;
   name: string;
   completed: boolean;
+  priority: Priority;
   createdAt: string; // ISO 8601
 }
 
@@ -32,15 +41,27 @@ export const parseStoredTasks = (raw: string | null): Task[] => {
   try {
     const data: unknown = JSON.parse(raw);
     if (!Array.isArray(data)) return [];
-    return data.filter(
-      (t): t is Task =>
-        !!t &&
-        typeof t.id === 'string' &&
-        typeof t.name === 'string' &&
-        typeof t.completed === 'boolean' &&
-        typeof t.createdAt === 'string',
-    );
+    return data
+      .filter(
+        (t) =>
+          !!t &&
+          typeof t.id === 'string' &&
+          typeof t.name === 'string' &&
+          typeof t.completed === 'boolean' &&
+          typeof t.createdAt === 'string',
+      )
+      // Tasks saved before priorities existed have no valid priority; default it.
+      .map((t): Task => ({ ...t, priority: isPriority(t.priority) ? t.priority : DEFAULT_PRIORITY }));
   } catch {
     return [];
   }
 };
+
+export const countTasksByPriority = (tasks: Task[]): Record<PriorityFilter, number> => {
+  const counts: Record<PriorityFilter, number> = { all: tasks.length, low: 0, medium: 0, high: 0 };
+  for (const t of tasks) counts[t.priority] += 1;
+  return counts;
+};
+
+export const filterTasksByPriority =(tasks: Task[], filter: PriorityFilter): Task[] =>
+  filter === 'all' ? tasks : tasks.filter(t => t.priority === filter);

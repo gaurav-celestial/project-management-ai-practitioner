@@ -6,13 +6,14 @@ interface TaskListProps {
   tasks: Task[];
   onDeleteTask: (id: string) => void;
   onToggleTask: (id: string) => void;
+  filterActive?: boolean;
 }
 
-export default function TaskList({ tasks, onDeleteTask, onToggleTask }: TaskListProps) {
+export default function TaskList({ tasks, onDeleteTask, onToggleTask, filterActive = false }: TaskListProps) {
   if (tasks.length === 0) {
     return (
       <div className="task-list empty">
-        <p className="empty-message">No tasks yet. Add one to get started!</p>
+        <p className="empty-message">{filterActive ? 'No tasks match this priority.' : 'No tasks yet. Add one to get started!'}</p>
       </div>
     );
   }

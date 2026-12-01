@@ -55,3 +55,13 @@
     padding: 14px 20px;
   }
 }
+
+.priority-select {
+  padding: 12px 12px;
+  border: none;
+  border-left: 1px solid #eee;
+  font-size: 1rem;
+  background: white;
+  color: #333;
+  cursor: pointer;
+}

@@ -1,7 +1,17 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
-import { generateTaskId, nowIso, parseStoredTasks, type Task } from './utils/taskUtils';
+import PriorityFilterBar from './components/PriorityFilter';
+import {
+  countTasksByPriority,
+  filterTasksByPriority,
+  generateTaskId,
+  nowIso,
+  parseStoredTasks,
+  type Priority,
+  type PriorityFilter,
+  type Task,
+} from './utils/taskUtils';
 import './App.css';
 
 const STORAGE_KEY = 'project_management_tasks';
@@ -16,6 +26,7 @@ const loadTasks = (): Task[] => {
 
 export default function App() {
   const [tasks, setTasks] = useState<Task[]>(loadTasks);
+  const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>('all');
 
   useEffect(() => {
     try {
@@ -25,11 +36,12 @@ export default function App() {
     }
   }, [tasks]);
 
-  const addTask = useCallback((taskName: string) => {
+  const addTask = useCallback((taskName: string, priority: Priority) => {
     const newTask: Task = {
       id: generateTaskId(),
       name: taskName,
       completed: false,
+      priority,
       createdAt: nowIso(),
     };
     setTasks(prev => [...prev, newTask]);
@@ -45,7 +57,14 @@ export default function App() {
     ));
   }, []);
 
-  const completedCount = useMemo(() => tasks.filter(t => t.completed).length, [tasks]);
+  const visibleTasks = useMemo(
+    () => filterTasksByPriority(tasks, priorityFilter),
+    [tasks, priorityFilter],
+  );
+
+  const priorityCounts = useMemo(() => countTasksByPriority(tasks), [tasks]);
+
+  const completedCount =useMemo(() => tasks.filter(t => t.completed).length, [tasks]);
 
   return (
     <div className="app-container">
@@ -71,8 +90,10 @@ export default function App() {
         </div>
 
         <TaskForm onAddTask={addTask} />
+        <PriorityFilterBar value={priorityFilter} onChange={setPriorityFilter} counts={priorityCounts} />
         <TaskList
-          tasks={tasks}
+          tasks={visibleTasks}
+          filterActive={priorityFilter !== 'all'}
           onDeleteTask={deleteTask}
           onToggleTask={toggleTask}
         />
