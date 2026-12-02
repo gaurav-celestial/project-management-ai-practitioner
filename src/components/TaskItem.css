@@ -54,11 +54,41 @@
   color: #999;
 }
 
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.priority-high {
+  background: #fee;
+  color: #c33;
+}
+
+.priority-medium {
+  background: #fef3cd;
+  color: #cc6600;
+}
+
+.priority-low {
+  background: #d4edda;
+  color: #155724;
+}
+
 .task-time {
-  display: block;
+  display: inline;
   font-size: 0.8rem;
   color: #999;
-  margin-top: 4px;
 }
 
 .delete-btn {

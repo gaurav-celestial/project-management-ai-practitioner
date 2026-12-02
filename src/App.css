@@ -83,6 +83,65 @@ body {
   color: #48bb78;
 }
 
+.filter-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filter-section h3 {
+  color: #333;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #ddd;
+  background: white;
+  color: #333;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.filter-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.filter-btn.priority-high.active {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.filter-btn.priority-medium.active {
+  background: #ffa940;
+  border-color: #ffa940;
+}
+
+.filter-btn.priority-low.active {
+  background: #52c41a;
+  border-color: #52c41a;
+}
+
 @media (max-width: 600px) {
   .app-header h1 {
     font-size: 2rem;
